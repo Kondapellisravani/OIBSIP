@@ -4,9 +4,9 @@ import java.awt.*;
 import java.io.FileWriter;
 import java.io.IOException;
 public class ResultFrame extends JFrame{
-	public ResultFrame(int score,int answer1,int answer2) {
+	public ResultFrame(int score,int answer1,int answer2,int timeTaken) {
 		setTitle("Exam Result");
-		setSize(500,430);
+		setSize(500,500);
 		setLayout(null);
 		getContentPane().setBackground(new Color(230,240,255));
 		
@@ -27,15 +27,24 @@ public class ResultFrame extends JFrame{
 		marks.setFont(new Font("arial",Font.PLAIN,20));
 		add(marks);
 		marks.setForeground(new Color(52, 152, 219));
+		int minutes = timeTaken / 60;
+		int seconds = timeTaken % 60;
+
+		JLabel time = new JLabel(
+		    "Time Taken: " + minutes + " min " + seconds + " sec"
+		);
+		time.setBounds(150, 215, 300, 30);
+		time.setFont(new Font("Arial", Font.PLAIN, 18));
+		add(time);
 		
 		JLabel correct = new JLabel("Correct Answers: " + score);
-		correct.setBounds(150, 215, 250, 30);
+		correct.setBounds(150, 250, 250, 30);
 		correct.setFont(new Font("Arial", Font.PLAIN, 18));
 		add(correct);
 		correct.setForeground(new Color(39, 174, 96));
 
 		JLabel wrong = new JLabel("Wrong Answers: " + (2 - score));
-		wrong.setBounds(150, 245, 250, 30);
+		wrong.setBounds(150, 290, 250, 30);
 		wrong.setFont(new Font("Arial", Font.PLAIN, 18));
 		add(wrong);
 		wrong.setForeground(new Color(231, 76, 60));
@@ -54,19 +63,28 @@ public class ResultFrame extends JFrame{
 		
 		JLabel review1=new JLabel(
 				"Q1 Your Answer: "+studentAnswer1+"|Correct:Java");
-		review1.setBounds(30,280,450,25);
+		review1.setBounds(30,345,450,25);
 		review1.setFont(new Font("Arial",Font.PLAIN,14));
 		add(review1);
 		
 		JLabel review2=new JLabel(
 				"Q2 Your Answer:"+studentAnswer2+"|Correct:new");
-		review2.setBounds(30,310,450,25);
+		review2.setBounds(30,370,450,25);
 		review2.setFont(new Font("Arial",Font.PLAIN,14));
 		add(review2);
 		saveResult(score,answer1,answer2);
-		
+		JButton logoutButton = new JButton("Logout");
+		logoutButton.setBounds(120, 400, 110, 40);
+		logoutButton.setBackground(new Color(46, 204, 113));
+		logoutButton.setForeground(Color.WHITE);
+		add(logoutButton);
+
+		logoutButton.addActionListener(e -> {
+		    new LoginFrame();
+		    dispose();
+		});
 				JButton closeButton=new JButton("Close");
-		closeButton.setBounds(180,350,120,40);
+		closeButton.setBounds(260,400,110,40);
 		add(closeButton);
 		closeButton.setBackground(new Color(231, 76, 60));
 		closeButton.setForeground(Color.WHITE);

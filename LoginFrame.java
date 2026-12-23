@@ -42,7 +42,7 @@ public class LoginFrame extends JFrame{
 		loginButton.setForeground(Color.WHITE);
 		
 		loginButton.addActionListener(e->{
-			String user=username.getText();
+			String user=username.getText().trim();
 			String pass=new String(password.getPassword());
 			if(user.isEmpty() || pass.isEmpty()) {
 			    JOptionPane.showMessageDialog(this,

@@ -2,23 +2,42 @@ package com.exam.system;
 import javax.swing.*;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.event.*;
 public class ExamFrame extends JFrame{
 	int score=0;
 	int questionNumber = 1;
 	int timeLeft=120;
+	int totalTime = 120;
 	Timer examTimer;
 	int answer1=0;
 	int answer2=0;
+	boolean examFinished = false;
 	JLabel title,question,timerLabel;
 	JRadioButton option1,option2,option3,option4;
 	ButtonGroup options;
-	JButton nextButton,previousButton,profileButton,logoutButton,historyButton;
+	JButton nextButton,previousButton,profileButton,logoutButton,historyButton,submitButton;
 	public ExamFrame() {
 		setTitle("Online ExaminationSystem");
 		setSize(800,600);
 		setLayout(null);
 		getContentPane().setBackground(new Color(230,240,255));
-		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+
+		addWindowListener(new WindowAdapter() {
+		    public void windowClosing(WindowEvent e) {
+		        int choice = JOptionPane.showConfirmDialog(
+		            ExamFrame.this,
+		            "Are you sure you want to quit?",
+		            "Confirm Exit",
+		            JOptionPane.YES_NO_OPTION
+		        );
+
+		        if (choice == JOptionPane.YES_OPTION) {
+		            examTimer.stop();
+		            dispose();
+		        }
+		    }
+		});
 		title=new JLabel("Online Examination");
 		title.setBounds(250,30,350,40);
 		title.setFont(new Font("Arial", Font.BOLD, 26));
@@ -114,9 +133,17 @@ public class ExamFrame extends JFrame{
         add(historyButton);
         historyButton.setBackground(new Color(155, 89, 182));
         historyButton.setForeground(Color.WHITE);
-                historyButton.addActionListener(e -> {
-                	new HistoryFrame();
-                });
+        submitButton = new JButton("Submit Exam");
+        submitButton.setBounds(350, 500, 150, 40);
+        submitButton.setFont(new Font("Arial", Font.BOLD, 16));
+        submitButton.setBackground(new Color(231, 76, 60));
+        submitButton.setForeground(Color.WHITE);
+        add(submitButton);
+        historyButton.addActionListener(e -> {
+            examTimer.stop();
+            new HistoryFrame();
+            dispose();
+        });
                 previousButton.addActionListener(e -> {
             if (questionNumber == 2) {
             	answer2=getSelectedAnswer();
@@ -150,6 +177,18 @@ public class ExamFrame extends JFrame{
                 finishExam();
             }
         });
+        submitButton.addActionListener(e -> {
+            int choice = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to submit the exam?",
+                "Confirm Submission",
+                JOptionPane.YES_NO_OPTION
+            );
+
+            if (choice == JOptionPane.YES_OPTION) {
+                finishExam();
+            }
+        });
         nextButton.addActionListener(e -> {
 
             if (questionNumber == 1) {
@@ -168,19 +207,7 @@ public class ExamFrame extends JFrame{
 
                 selectSavedAnswer(answer2);
 
-            }else if (questionNumber == 2) {
-
-                int choice = JOptionPane.showConfirmDialog(
-                    this,
-                    "Are you sure you want to submit the exam?",
-                    "Confirm Submission",
-                    JOptionPane.YES_NO_OPTION
-                );
-
-                if (choice == JOptionPane.YES_OPTION) {
-                    answer2 = getSelectedAnswer();
-                    finishExam();
-                }
+            
             }
         });
 
@@ -212,12 +239,19 @@ public class ExamFrame extends JFrame{
 	
 	public void finishExam() {
 
+	    if (examFinished) {
+	        return;
+	    }
+
+	    examFinished = true;
 	    examTimer.stop();
+
 	    if (questionNumber == 1) {
 	        answer1 = getSelectedAnswer();
 	    } else {
 	        answer2 = getSelectedAnswer();
 	    }
+
 	    score = 0;
 
 	    if (answer1 == 2) {
@@ -228,10 +262,12 @@ public class ExamFrame extends JFrame{
 	        score++;
 	    }
 
-	    new ResultFrame(score,answer1,answer2);
+	    new ResultFrame(score, answer1, answer2, totalTime - timeLeft);
 	    dispose();
 	}
+	    
     public static void main(String[] args) {
+    	
         new ExamFrame();
     }
 }

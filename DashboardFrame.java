@@ -70,9 +70,17 @@ public DashboardFrame() {
         dispose();
     });
     exitButton.addActionListener(e -> {
-        System.exit(0);
+        int choice = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to exit?",
+            "Confirm Exit",
+            JOptionPane.YES_NO_OPTION
+        );
+
+        if (choice == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
     });
-    
     setLocationRelativeTo(null);
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     setVisible(true);

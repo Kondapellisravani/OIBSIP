@@ -62,9 +62,11 @@ updateButton.addActionListener(e -> {
     else {
         UserData.username = newUsername;
         UserData.password = newPassword;
-
         JOptionPane.showMessageDialog(this,
-            "Profile Updated Successfully!");
+        	    "Profile Updated Successfully!");
+
+        	new DashboardFrame();
+        	dispose();
     }
 });
  setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

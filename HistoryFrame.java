@@ -32,15 +32,6 @@ public HistoryFrame() {
 
 	        String line = scanner.nextLine().trim();
 
-	        if(line.equals("Q1 Answer: 1")) line = "Q1 Answer: Python";
-	        if(line.equals("Q1 Answer: 2")) line = "Q1 Answer: Java";
-	        if(line.equals("Q1 Answer: 3")) line = "Q1 Answer: C++";
-	        if(line.equals("Q1 Answer: 4")) line = "Q1 Answer: HTML";
-
-	        if(line.equals("Q2 Answer: 1")) line = "Q2 Answer: class";
-	        if(line.equals("Q2 Answer: 2")) line = "Q2 Answer: new";
-	        if(line.equals("Q2 Answer: 3")) line = "Q2 Answer: static";
-	        if(line.equals("Q2 Answer: 4")) line = "Q2 Answer: void";
 
 	        historyArea.append(line + "\n");
 	    }
