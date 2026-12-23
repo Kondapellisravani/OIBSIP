@@ -47,3 +47,23 @@ These are demo credentials used in the project.
 Sravani Kondapelli
 
 B.Tech – Computer Science and Engineering
+
+## Screenshots
+
+### Login Page
+![Login Page](login-page.png)
+
+### Dashboard
+![Dashboard](dashboard.png)
+
+### Exam Page
+![Exam Page](exam-page.png)
+
+### Profile Page
+![Profile Page](profile-page.png)
+
+### Result Page
+![Result Page](result-page.png)
+
+### History Page
+![History Page](history-page.png)
